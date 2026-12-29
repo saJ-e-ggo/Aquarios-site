@@ -32,12 +32,17 @@ const pillars = [
       <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
         Confiança construída <em class="italic text-aquario-ice">ao longo do tempo</em>
       </h2>
-      <p class="mt-6 text-base leading-relaxed text-aquario-muted sm:text-lg">{siteConfig.story}</p>
+      <p data-story class="mt-6 text-base leading-relaxed text-aquario-muted sm:text-lg">
+        {siteConfig.story.split(' ').map((word) => [<span class="story-word">{word}</span>, ' '])}
+      </p>
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-      {pillars.map((pillar) => (
-        <div class="rounded-xl border border-aquario-border bg-aquario-surface/60 p-6">
+      {pillars.map((pillar, index) => (
+        <div class="rounded-xl border border-aquario-border bg-aquario-surface/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-aquario-ice/40">
+          <p class="mb-4 text-xs tracking-widest text-aquario-muted">
+            {String(index + 1).padStart(2, '0')}
+          </p>
           <p class="font-serif text-3xl text-aquario-ice">{pillar.value}</p>
           <p class="mt-2 text-sm font-semibold text-aquario-text">{pillar.label}</p>
           <p class="mt-2 text-sm text-aquario-muted">{pillar.description}</p>
@@ -46,3 +51,30 @@ const pillars = [
     </div>
   </div>
 </section>
+<style>
+  .story-word {
+    transition: opacity 0.3s;
+  }
+  .is-dim {
+    opacity: 0.25;
+  }
+</style>
+
+<script>
+  const paragraph = document.querySelector<HTMLElement>('[data-story]');
+  const words = paragraph?.querySelectorAll('.story-word') ?? [];
+
+  function lightWords() {
+    if (!paragraph) return;
+    const { top } = paragraph.getBoundingClientRect();
+    const start = window.innerHeight * 0.85;
+    const end = window.innerHeight * 0.35;
+    const progress = (start - top) / (start - end);
+    const lit = Math.round(progress * words.length);
+    words.forEach((word, i) => word.classList.toggle('is-dim', i >= lit));
+  }
+
+  window.addEventListener('scroll', lightWords, { passive: true });
+  window.addEventListener('resize', lightWords);
+  lightWords();
+</script>
