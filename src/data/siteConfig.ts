@@ -28,11 +28,11 @@ export const siteConfig = {
     embedUrl: '',
   },
   nav: [
-    { label: 'Início', href: '#inicio' },
-    { label: 'Contato', href: '#contato' },
-    { label: 'A Loja', href: '#galeria' },
-    { label: 'Localização', href: '#localizacao' },
-    { label: 'História', href: '#historia' },
+    { label: 'Início', href: '/#inicio' },
+    { label: 'Contato', href: '/#contato' },
+    { label: 'A Loja', href: '/#galeria' },
+    { label: 'Localização', href: '/#localizacao' },
+    { label: 'História', href: '/#historia' },
   ],
 } as const;
 
