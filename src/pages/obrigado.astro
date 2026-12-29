@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/ui/Button.astro';
+import { siteConfig } from '@data/siteConfig';
+---
+
+<BaseLayout title={`Obrigado — ${siteConfig.name}`} noindex>
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      Mensagem recebida!
+    </h1>
+    <p class="mt-4 text-slate-600">
+      Obrigado pelo contato. Em breve nossa equipe retornará.
+    </p>
+    <div class="mt-8">
+      <Button href="/">Voltar para o início</Button>
+    </div>
+  </section>
+</BaseLayout>
