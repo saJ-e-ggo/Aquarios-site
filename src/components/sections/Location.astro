@@ -12,9 +12,7 @@ import { siteConfig } from '@data/siteConfig';
 <section id="localizacao" class="border-b border-aquario-border bg-aquario-neutral py-20 sm:py-24">
   <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
     <div>
-      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-        Onde estamos
-      </p>
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Onde estamos</p>
       <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
         Venha nos <em class="italic text-aquario-ice">visitar</em>
       </h2>
@@ -38,25 +36,23 @@ import { siteConfig } from '@data/siteConfig';
     </div>
 
     <div class="overflow-hidden rounded-xl border border-aquario-border bg-aquario-neutral-elevated">
-      {
-        siteConfig.location.embedUrl ? (
-          <iframe
-            src={siteConfig.location.embedUrl}
-            title={`Mapa — ${siteConfig.name}`}
-            class="h-80 w-full border-0 sm:h-96"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          />
-        ) : (
-          <div class="flex h-80 flex-col items-center justify-center p-6 text-center sm:h-96">
-            <p class="font-serif text-2xl text-aquario-text">Mapa Google Maps</p>
-            <p class="mt-2 max-w-xs text-sm text-aquario-muted">
-              Cole o link de embed do Google Maps em{' '}
-              <code class="text-aquario-ice">siteConfig.location.embedUrl</code>.
-            </p>
-          </div>
-        )
-      }
+      {siteConfig.location.embedUrl ? (
+        <iframe
+          src={siteConfig.location.embedUrl}
+          title={`Mapa — ${siteConfig.name}`}
+          class="h-80 w-full border-0 sm:h-96"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        />
+      ) : (
+        <div class="flex h-80 flex-col items-center justify-center p-6 text-center sm:h-96">
+          <p class="font-serif text-2xl text-aquario-text">Mapa Google Maps</p>
+          <p class="mt-2 max-w-xs text-sm text-aquario-muted">
+            Cole o link de embed do Google Maps em{' '}
+            <code class="text-aquario-ice">siteConfig.location.embedUrl</code>.
+          </p>
+        </div>
+      )}
     </div>
   </div>
 </section>

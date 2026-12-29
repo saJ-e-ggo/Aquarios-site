@@ -17,21 +17,21 @@ import Button from '@components/ui/Button.astro';
 
     <!-- Navegação desktop -->
     <nav class="hidden items-center gap-6 md:flex" aria-label="Navegação principal">
-      {
-        siteConfig.nav.map((item) => (
-          <a
-            href={item.href}
-            class="text-sm font-medium text-aquario-muted transition-colors hover:text-aquario-ice"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {siteConfig.nav.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-aquario-muted transition-colors hover:text-aquario-ice"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <div class="flex items-center gap-3">
       <div class="hidden sm:block">
-        <Button href={getWhatsAppUrl()} variant="outline" size="sm">WhatsApp</Button>
+        <Button href={getWhatsAppUrl()} variant="outline" size="sm">
+          WhatsApp
+        </Button>
       </div>
 
       <!-- Menu mobile (sem JS externo, mantido no mesmo arquivo) -->
@@ -41,7 +41,13 @@ import Button from '@components/ui/Button.astro';
           aria-label="Abrir menu"
         >
           <span class="sr-only">Menu</span>
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </summary>
@@ -49,16 +55,14 @@ import Button from '@components/ui/Button.astro';
           class="absolute right-0 mt-2 w-56 rounded-xl border border-aquario-border bg-aquario-deep p-2 shadow-xl"
           aria-label="Navegação mobile"
         >
-          {
-            siteConfig.nav.map((item) => (
-              <a
-                href={item.href}
-                class="block rounded-lg px-3 py-2 text-sm font-medium text-aquario-muted transition-colors hover:bg-aquario-surface hover:text-aquario-ice"
-              >
-                {item.label}
-              </a>
-            ))
-          }
+          {siteConfig.nav.map((item) => (
+            <a
+              href={item.href}
+              class="block rounded-lg px-3 py-2 text-sm font-medium text-aquario-muted transition-colors hover:bg-aquario-surface hover:text-aquario-ice"
+            >
+              {item.label}
+            </a>
+          ))}
           <a
             href={getWhatsAppUrl()}
             class="mt-1 block rounded-lg bg-aquario-ice px-3 py-2 text-center text-sm font-semibold text-aquario-deep"

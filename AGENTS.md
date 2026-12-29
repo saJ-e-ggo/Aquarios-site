@@ -1,3 +1,10 @@
+## Project Guide & Timeline (Read First)
+
+Before making any change in this repository, read:
+
+- **[GUIDE.md](./GUIDE.md)** — architecture, 6-section ownership model, design tokens, typography, responsive rules, Git/commit/branch/file naming conventions, and AI workflow rules.
+- **[TIMELINE.md](./TIMELINE.md)** — chronological log of every change made to the project and its validation status. Always add a new entry at the top after editing files.
+
 ## Development
 
 When starting the dev server, use background mode:

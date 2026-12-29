@@ -1,7 +1,7 @@
 # TIMELINE.md — Linha do Tempo de Alterações
 
 Registro cronológico de todas as alterações feitas no projeto **Loja Aquário LP** (por pessoas ou IAs).
-As regras de preenchimento estão em [GUIDE.md](./GUIDE.md#8-regras-para-ias-trabalhando-neste-projeto).
+As regras de preenchimento estão em [GUIDE.md](./GUIDE.md#9-regras-para-ias-trabalhando-neste-projeto).
 
 ### Legenda de status
 - **Validado**: build passou e foi testado/confirmado visualmente.
@@ -20,6 +20,7 @@ As regras de preenchimento estão em [GUIDE.md](./GUIDE.md#8-regras-para-ias-tra
 
 | Data | Autor/IA | Arquivo(s) | O que foi feito | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-29 | Gemini (IA) | `package.json`, `.prettierrc.mjs`, `.prettierignore`, `.github/workflows/ci.yml`, `AGENTS.md`, `GUIDE.md`, `TIMELINE.md`, `src/**/*.{astro,ts,css}` | Configurados Prettier (plugins Astro + Tailwind), `@astrojs/check`, TypeScript e CI (`npm ci`, `format:check`, `check`, `build`). Atualizado `AGENTS.md` para apontar para `GUIDE.md`/`TIMELINE.md` e adicionadas convenções de Conventional Commits (inglês), branches (`kebab-case`) e nomes de arquivo (`camelCase`) no `GUIDE.md`. Código formatado com Prettier. | Build OK / Não validado visualmente |
 | 2026-12-29 | Gemini (IA) | `GUIDE.md`, `TIMELINE.md`, `src/data/siteConfig.ts`, `src/components/common/{Header,Footer}.astro`, `src/components/sections/{Hero,Channels,Gallery,Location,Story,ClosingCta}.astro`, `src/pages/index.astro` | Criadas as 6 seções base independentes (mobile-first) com os textos oficiais da Loja Aquário (52+ anos), atualizados `Header` (com `logo.svg` e menu mobile), `Footer`, `siteConfig.ts` (helper `getWhatsAppUrl`) e criados `GUIDE.md` e `TIMELINE.md`. | Build OK / Não validado visualmente |
 | 2026-12-29 | Gemini (IA) | `public/logo.svg` | Logo PNG (`LOJA AQUÁRIO.com`) vetorizada em SVG real (32 contornos suaves, fundo transparente, `#f6f7f9`, `viewBox="0 0 275.2 142.5"`, ~19 KB) e validada como XML. | Build OK / Não validado visualmente |
 | 2026-12-29 | Gemini (IA) | `src/styles/global.css`, `src/components/sections/Hero.astro` | Adicionado `letter-spacing: 0.02em` global em `.font-serif` (`Instrument Serif`) e removido `tracking-tight` do `<h1>` do Hero. Confirmado no CSS gerado do build. | Validado |

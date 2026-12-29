@@ -56,37 +56,36 @@ const channels = [
         Escolha como prefere <em class="italic text-aquario-ice">falar conosco</em>
       </h2>
       <p class="mt-4 text-aquario-muted">
-        Atualize os links e números reais em <code class="text-aquario-ice">src/data/siteConfig.ts</code>.
+        Atualize os links e números reais em{' '}
+        <code class="text-aquario-ice">src/data/siteConfig.ts</code>.
       </p>
     </div>
 
     <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        channels.map((channel) => (
-          <a
-            href={channel.href}
-            target={channel.external ? '_blank' : undefined}
-            rel={channel.external ? 'noopener noreferrer' : undefined}
-            class:list={[
-              'group flex flex-col justify-between rounded-xl border p-6 transition-colors',
-              channel.featured
-                ? 'border-aquario-ice/50 bg-aquario-surface hover:bg-aquario-primary'
-                : 'border-aquario-border bg-aquario-neutral-elevated hover:border-aquario-ice/40 hover:bg-aquario-surface/60',
-            ]}
-          >
-            <div>
-              <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-                {channel.name}
-              </p>
-              <p class="mt-2 font-serif text-2xl text-aquario-text">{channel.detail}</p>
-              <p class="mt-2 text-sm text-aquario-muted">{channel.description}</p>
-            </div>
-            <span class="mt-6 inline-flex items-center text-sm font-semibold text-aquario-ice group-hover:text-aquario-text">
-              {channel.cta} &rarr;
-            </span>
-          </a>
-        ))
-      }
+      {channels.map((channel) => (
+        <a
+          href={channel.href}
+          target={channel.external ? '_blank' : undefined}
+          rel={channel.external ? 'noopener noreferrer' : undefined}
+          class:list={[
+            'group flex flex-col justify-between rounded-xl border p-6 transition-colors',
+            channel.featured
+              ? 'border-aquario-ice/50 bg-aquario-surface hover:bg-aquario-primary'
+              : 'border-aquario-border bg-aquario-neutral-elevated hover:border-aquario-ice/40 hover:bg-aquario-surface/60',
+          ]}
+        >
+          <div>
+            <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
+              {channel.name}
+            </p>
+            <p class="mt-2 font-serif text-2xl text-aquario-text">{channel.detail}</p>
+            <p class="mt-2 text-sm text-aquario-muted">{channel.description}</p>
+          </div>
+          <span class="mt-6 inline-flex items-center text-sm font-semibold text-aquario-ice group-hover:text-aquario-text">
+            {channel.cta} &rarr;
+          </span>
+        </a>
+      ))}
     </div>
   </div>
 </section>

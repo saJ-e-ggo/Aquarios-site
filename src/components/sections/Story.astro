@@ -28,27 +28,21 @@ const pillars = [
 <section id="historia" class="border-b border-aquario-border bg-aquario-deep py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="max-w-3xl">
-      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-        Nossa história
-      </p>
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Nossa história</p>
       <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
         Confiança construída <em class="italic text-aquario-ice">ao longo do tempo</em>
       </h2>
-      <p class="mt-6 text-base leading-relaxed text-aquario-muted sm:text-lg">
-        {siteConfig.story}
-      </p>
+      <p class="mt-6 text-base leading-relaxed text-aquario-muted sm:text-lg">{siteConfig.story}</p>
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-      {
-        pillars.map((pillar) => (
-          <div class="rounded-xl border border-aquario-border bg-aquario-surface/60 p-6">
-            <p class="font-serif text-3xl text-aquario-ice">{pillar.value}</p>
-            <p class="mt-2 text-sm font-semibold text-aquario-text">{pillar.label}</p>
-            <p class="mt-2 text-sm text-aquario-muted">{pillar.description}</p>
-          </div>
-        ))
-      }
+      {pillars.map((pillar) => (
+        <div class="rounded-xl border border-aquario-border bg-aquario-surface/60 p-6">
+          <p class="font-serif text-3xl text-aquario-ice">{pillar.value}</p>
+          <p class="mt-2 text-sm font-semibold text-aquario-text">{pillar.label}</p>
+          <p class="mt-2 text-sm text-aquario-muted">{pillar.description}</p>
+        </div>
+      ))}
     </div>
   </div>
 </section>

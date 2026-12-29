@@ -12,13 +12,10 @@ import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(43,84,146,0.35),_transparent_60%)]"
     aria-hidden="true"
-  >
-  </div>
+  ></div>
 
   <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-    <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-      {siteConfig.name}
-    </p>
+    <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">{siteConfig.name}</p>
     <h2 class="mt-4 font-serif text-4xl font-normal text-aquario-text sm:text-6xl">
       {siteConfig.closingMessage}
     </h2>
@@ -27,7 +24,9 @@ import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
     </p>
 
     <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <Button href={getWhatsAppUrl()} variant="primary">Chamar no WhatsApp</Button>
+      <Button href={getWhatsAppUrl()} variant="primary">
+        Chamar no WhatsApp
+      </Button>
       <Button href={siteConfig.contact.instagramUrl} variant="secondary">
         Seguir no Instagram
       </Button>

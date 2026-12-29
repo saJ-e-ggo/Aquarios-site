@@ -26,10 +26,22 @@ Landing page institucional de impacto da **Loja Aquário** (*"Há 52 anos, vesti
 Comandos principais:
 
 ```bash
-npm run dev       # servidor de desenvolvimento local
-npm run build     # gera build de produção em dist/
-npm run preview   # pré-visualiza o build final
+npm run dev           # servidor de desenvolvimento local
+npm run format        # formata código e ordena classes Tailwind (Prettier)
+npm run format:check  # verifica formatação sem alterar arquivos
+npm run check         # checagem de tipos TypeScript e templates Astro
+npm run build         # gera build de produção em dist/
+npm run preview       # pré-visualiza o build final
 ```
+
+### CI (`.github/workflows/ci.yml`)
+
+A cada `push` ou `pull_request` na branch `main`, o GitHub Actions executa:
+
+1. `npm ci` (instalação limpa pelo `package-lock.json`)
+2. `npm run format:check` (Prettier + plugins Astro e Tailwind)
+3. `npm run check` (`astro check`)
+4. `npm run build` (build de produção estático)
 
 > Em ambientes sem acesso ao diretório global de config do Astro, use `ASTRO_TELEMETRY_DISABLED=1 npm run build`.
 > Para servidor em background no ambiente de agente, prefira `astro dev --background` (gerencie com `astro dev status`, `astro dev logs` e `astro dev stop`).
@@ -150,27 +162,62 @@ Nunca escreva telefone, WhatsApp, Instagram, endereço, horário ou URLs diretam
 
 ---
 
-## 8. Regras para IAs trabalhando neste projeto
+## 8. Convenções de Git, commits, branches e arquivos
+
+### Commits — Conventional Commits (em inglês)
+
+Use o formato **`<type>: <short description>`**, sempre **em inglês**, no imperativo e em letras minúsculas:
+
+- `feat: add google login`
+- `fix: adjust mobile menu closing behavior`
+- `style: format hero section classes`
+- `refactor: simplify whatsapp url helper`
+- `docs: update timeline with gallery changes`
+- `chore: configure prettier and ci workflow`
+
+Tipos mais comuns: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`.
+
+### Branches — em inglês (`kebab-case`)
+
+Use o formato **`<type>/<short-description>`**:
+
+- `feat/google-login`
+- `feat/store-gallery`
+- `fix/mobile-menu`
+- `chore/setup-ci`
+- `docs/update-guide`
+
+### Nomenclatura de arquivos — em inglês (`camelCase`)
+
+Novos arquivos do projeto devem usar **inglês em `camelCase`**:
+
+- Exemplos: `siteConfig.ts`, `closingCta.astro`, `whatsappLink.ts`, `socialCard.astro`.
+- *(Nota: os componentes iniciais criados em PascalCase como `Hero.astro`, `Button.astro`, etc., ainda existem no repo; novos arquivos devem seguir `camelCase`.)*
+
+---
+
+## 9. Regras para IAs trabalhando neste projeto
 
 1. **Leia antes de agir:** consulte `GUIDE.md` e `TIMELINE.md` para entender o estado atual e decisões já tomadas.
 2. **Respeite o escopo:** se a tarefa for sobre uma seção específica (ex.: `Gallery.astro`), altere apenas aquele arquivo — evite mexer em outras seções ou no `global.css` sem necessidade.
 3. **Preserve a identidade:** não troque a paleta (`aquario-*`), não remova as fontes `Instrument Serif`/`Instrument Sans` e não remova o `letter-spacing: 0.02em` de `.font-serif`.
 4. **Mobile-first e sem JS desnecessário:** prefira HTML/CSS nativo e componentes `.astro`. Só adicione `<script>` inline quando houver interatividade real (ex.: animações de scroll ou carrossel). Não instale React/frameworks sem aprovação.
 5. **Use os aliases** (`@components/*`, `@data/*`, `@layouts/*`, `@styles/*`, `@assets/*`) em todos os imports.
-6. **Valide alterações:** sempre rode `npm run build` (ou `ASTRO_TELEMETRY_DISABLED=1 npm run build`) após editar código.
-7. **Registre TUDO no [TIMELINE.md](./TIMELINE.md):** toda vez que fizer uma alteração (mesmo pequena, como ajustar um botão, cor ou texto), adicione uma nova entrada no topo da tabela/lista do `TIMELINE.md` informando:
+6. **Siga as convenções de nomeação:** novos arquivos em inglês `camelCase`, branches em inglês `kebab-case` e commits no padrão Conventional Commits em inglês.
+7. **Valide alterações:** rode `npm run format:check`, `npm run check` e `npm run build` (ou `ASTRO_TELEMETRY_DISABLED=1 npm run build`) após editar código.
+8. **Registre TUDO no [TIMELINE.md](./TIMELINE.md):** toda vez que fizer uma alteração (mesmo pequena, como ajustar um botão, cor ou texto), adicione uma nova entrada no topo da tabela/lista do `TIMELINE.md` informando:
    - **Data** (`AAAA-MM-DD`)
    - **Autor / IA** (quem realizou a mudança)
    - **Arquivo(s) / Escopo**
    - **O que foi feito** (objetivo e direto)
    - **Status de validação:**
-     - `Validado` — build passou e foi revisado/aprovado visualmente (ou confirmado pelo usuário)
-     - `Build OK / Não validado visualmente` — `npm run build` passou, mas falta checar no navegador / aprovação humana
+     - `Validado` — build/checks passaram e foi revisado/aprovado visualmente (ou confirmado pelo usuário)
+     - `Build OK / Não validado visualmente` — checks e `npm run build` passaram, mas falta checar no navegador / aprovação humana
      - `Não validado` — alterado sem rodar build ou com pendência/erro aberto
 
 ---
 
-## 9. Pendências conhecidas
+## 10. Pendências conhecidas
 
 - [ ] Preencher dados reais em `src/data/siteConfig.ts` (WhatsApp, Instagram, telefone, e-mail, endereço, horário, `embedUrl` do Google Maps e domínio final).
 - [ ] Adicionar fotos reais da loja em `src/assets/images/` e implementar a galeria animada em `Gallery.astro`.
