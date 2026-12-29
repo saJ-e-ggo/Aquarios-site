@@ -1,0 +1,40 @@
+---
+/**
+ * SEÇÃO 3 — Galeria da Loja
+ * Responsável: [definir membro da equipe]
+ * Objetivo: Galeria animada mostrando a loja física e o ambiente.
+ * Dica: Substitua os placeholders abaixo por fotos otimizadas em src/assets/images/ com <Image />.
+ */
+const placeholders = [
+  { label: 'Foto 01 — Fachada da loja' },
+  { label: 'Foto 02 — Interior e araras' },
+  { label: 'Foto 03 — Atendimento próximo' },
+  { label: 'Foto 04 — Detalhes e vitrine' },
+];
+---
+
+<section id="galeria" class="border-b border-aquario-border bg-aquario-deep py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
+        Conheça a loja
+      </p>
+      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
+        Nosso espaço, <em class="italic text-aquario-ice">nosso jeito</em>
+      </h2>
+      <p class="mt-4 text-aquario-muted">
+        Placeholder estrutural para a galeria animada da loja física.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        placeholders.map((item) => (
+          <div class="flex aspect-[4/5] items-end rounded-xl border border-dashed border-aquario-border bg-aquario-surface/50 p-5">
+            <span class="text-sm text-aquario-muted">{item.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

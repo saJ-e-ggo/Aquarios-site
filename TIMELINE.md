@@ -1,0 +1,29 @@
+# TIMELINE.md — Linha do Tempo de Alterações
+
+Registro cronológico de todas as alterações feitas no projeto **Loja Aquário LP** (por pessoas ou IAs).
+As regras de preenchimento estão em [GUIDE.md](./GUIDE.md#8-regras-para-ias-trabalhando-neste-projeto).
+
+### Legenda de status
+- **Validado**: build passou e foi testado/confirmado visualmente.
+- **Build OK / Não validado visualmente**: `npm run build` passou, mas ainda precisa de revisão no navegador / aprovação do dono do projeto.
+- **Não validado**: alteração ainda sem build ou com pendência em aberto.
+
+### Modelo para novas entradas (adicione no topo)
+
+```markdown
+| AAAA-MM-DD | Autor/IA | Arquivo(s) | O que foi feito | Status |
+```
+
+---
+
+## Histórico
+
+| Data | Autor/IA | Arquivo(s) | O que foi feito | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-29 | Gemini (IA) | `GUIDE.md`, `TIMELINE.md`, `src/data/siteConfig.ts`, `src/components/common/{Header,Footer}.astro`, `src/components/sections/{Hero,Channels,Gallery,Location,Story,ClosingCta}.astro`, `src/pages/index.astro` | Criadas as 6 seções base independentes (mobile-first) com os textos oficiais da Loja Aquário (52+ anos), atualizados `Header` (com `logo.svg` e menu mobile), `Footer`, `siteConfig.ts` (helper `getWhatsAppUrl`) e criados `GUIDE.md` e `TIMELINE.md`. | Build OK / Não validado visualmente |
+| 2026-12-29 | Gemini (IA) | `public/logo.svg` | Logo PNG (`LOJA AQUÁRIO.com`) vetorizada em SVG real (32 contornos suaves, fundo transparente, `#f6f7f9`, `viewBox="0 0 275.2 142.5"`, ~19 KB) e validada como XML. | Build OK / Não validado visualmente |
+| 2026-12-29 | Gemini (IA) | `src/styles/global.css`, `src/components/sections/Hero.astro` | Adicionado `letter-spacing: 0.02em` global em `.font-serif` (`Instrument Serif`) e removido `tracking-tight` do `<h1>` do Hero. Confirmado no CSS gerado do build. | Validado |
+| 2026-12-29 | Gemini (IA) | `src/components/common/Seo.astro`, `src/styles/global.css`, `src/components/sections/Hero.astro`, `src/pages/index.astro` | Testadas as combinações `Instrument Serif + Instrument Sans` e `Inter Tight + Instrument Sans`; escolha final mantida em `Instrument Serif` (títulos) + `Instrument Sans` (corpo/UI). | Validado |
+| 2026-12-29 | Gemini (IA) | `src/styles/global.css`, `src/components/ui/Button.astro`, `src/components/common/{Header,Footer}.astro`, `src/components/sections/Hero.astro`, `src/pages/{index,obrigado,privacidade}.astro` | Aplicada a paleta escura da marca (`#03153d`, `#0b2254`, `#2b5492`, `#abc9ff`, `#1a1d22`, `#23272e`, `#f6f7f9`, `#a6b4cc`) e criados botões `primary`, `secondary` e `outline`. | Validado |
+| 2026-12-29 | Gemini (IA) | `tsconfig.json`, `.vscode/settings.json` | Removido `baseUrl` depreciado do TypeScript (prefixado `./` em `paths`) e ignorado aviso de at-rules do Tailwind v4 (`@theme`, `@apply`) no validador CSS nativo do editor. | Validado |
+| 2026-12-28 | Gemini (IA) | `astro.config.mjs`, `tsconfig.json`, `package.json`, `public/robots.txt`, `src/{styles,data,layouts,components,pages,assets}/` | Instalados `tailwindcss` e `@tailwindcss/vite`, configurados path aliases, `BaseLayout`, `Seo`, `Header`, `Footer`, `Button`, `Hero`, `siteConfig.ts`, `obrigado.astro` e `privacidade.astro`. | Validado |

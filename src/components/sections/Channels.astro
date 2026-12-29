@@ -1,0 +1,92 @@
+---
+/**
+ * SEÇÃO 2 — Canais / Redirecionamentos
+ * Responsável: [definir membro da equipe]
+ * Objetivo: Principal conversão do site — acesso rápido a WhatsApp, Instagram, telefone e e-mail.
+ */
+import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
+
+const channels = [
+  {
+    name: 'WhatsApp',
+    detail: siteConfig.contact.whatsappLabel,
+    description: 'Atendimento rápido direto com nossa equipe.',
+    href: getWhatsAppUrl(),
+    cta: 'Chamar agora',
+    external: true,
+    featured: true,
+  },
+  {
+    name: 'Instagram',
+    detail: siteConfig.contact.instagramHandle,
+    description: 'Acompanhe novidades, looks e o dia a dia da loja.',
+    href: siteConfig.contact.instagramUrl,
+    cta: 'Seguir perfil',
+    external: true,
+    featured: false,
+  },
+  {
+    name: 'Telefone',
+    detail: siteConfig.contact.phone,
+    description: 'Ligue diretamente durante o horário de atendimento.',
+    href: `tel:${siteConfig.contact.phone.replace(/\D/g, '')}`,
+    cta: 'Ligar para a loja',
+    external: false,
+    featured: false,
+  },
+  {
+    name: 'E-mail',
+    detail: siteConfig.contact.email,
+    description: 'Para dúvidas, parcerias ou contato institucional.',
+    href: `mailto:${siteConfig.contact.email}`,
+    cta: 'Enviar e-mail',
+    external: false,
+    featured: false,
+  },
+];
+---
+
+<section id="contato" class="border-b border-aquario-border bg-aquario-neutral py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
+        Atendimento direto
+      </p>
+      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
+        Escolha como prefere <em class="italic text-aquario-ice">falar conosco</em>
+      </h2>
+      <p class="mt-4 text-aquario-muted">
+        Atualize os links e números reais em <code class="text-aquario-ice">src/data/siteConfig.ts</code>.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        channels.map((channel) => (
+          <a
+            href={channel.href}
+            target={channel.external ? '_blank' : undefined}
+            rel={channel.external ? 'noopener noreferrer' : undefined}
+            class:list={[
+              'group flex flex-col justify-between rounded-xl border p-6 transition-colors',
+              channel.featured
+                ? 'border-aquario-ice/50 bg-aquario-surface hover:bg-aquario-primary'
+                : 'border-aquario-border bg-aquario-neutral-elevated hover:border-aquario-ice/40 hover:bg-aquario-surface/60',
+            ]}
+          >
+            <div>
+              <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
+                {channel.name}
+              </p>
+              <p class="mt-2 font-serif text-2xl text-aquario-text">{channel.detail}</p>
+              <p class="mt-2 text-sm text-aquario-muted">{channel.description}</p>
+            </div>
+            <span class="mt-6 inline-flex items-center text-sm font-semibold text-aquario-ice group-hover:text-aquario-text">
+              {channel.cta} &rarr;
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

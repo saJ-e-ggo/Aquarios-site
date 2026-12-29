@@ -1,4 +1,10 @@
 ---
+/**
+ * SEÇÃO 1 — Hero
+ * Responsável: [definir membro da equipe]
+ * Objetivo: Impacto visual imediato com animação de entrada, logo e frase principal.
+ * Navegação sutil no Header — o foco de redirecionamento fica na Seção 2 (Channels).
+ */
 import Button from '@components/ui/Button.astro';
 import { siteConfig } from '@data/siteConfig';
 ---
@@ -8,26 +14,31 @@ import { siteConfig } from '@data/siteConfig';
   class="relative overflow-hidden border-b border-aquario-border bg-aquario-deep"
 >
   <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(43,84,146,0.45),_transparent_60%)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(43,84,146,0.48),_transparent_62%)]"
     aria-hidden="true"
   >
   </div>
 
-  <div class="relative mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 sm:py-36">
-    <span class="inline-block rounded-full border border-aquario-border bg-aquario-surface px-4 py-1 text-xs font-medium tracking-widest uppercase text-aquario-ice">
-      {siteConfig.name}
-    </span>
-    <h1 class="mt-6 font-serif text-5xl font-normal text-aquario-text sm:text-7xl">
-      Presença visual feita para <em class="italic text-aquario-ice">impactar</em>
+  <div class="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-4xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+    <img
+      src={siteConfig.logo}
+      alt={siteConfig.name}
+      width="240"
+      height="124"
+      class="h-20 w-auto sm:h-28"
+    />
+
+    <h1 class="mt-8 font-serif text-4xl font-normal text-aquario-text sm:text-6xl lg:text-7xl">
+      Há <em class="italic text-aquario-ice">52 anos</em>, vestindo gerações.
     </h1>
-    <p class="mx-auto mt-6 max-w-xl text-lg text-aquario-muted">
-      Preview da dupla <strong class="font-medium text-aquario-text">Instrument Serif</strong> nos títulos e{' '}
-      <strong class="font-medium text-aquario-text">Instrument Sans</strong> no corpo e nos botões.
+
+    <p class="mt-6 max-w-xl text-base text-aquario-muted sm:text-lg">
+      {siteConfig.closingMessage}
     </p>
-    <div id="contato" class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-      <Button href="#paleta" variant="primary">Chamar no WhatsApp</Button>
-      <Button href="#paleta" variant="secondary">Ver no Instagram</Button>
-      <Button href="#paleta" variant="outline">Saiba mais</Button>
+
+    <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+      <Button href="#contato" variant="primary">Falar com a loja</Button>
+      <Button href="#galeria" variant="outline">Conhecer o espaço</Button>
     </div>
   </div>
 </section>

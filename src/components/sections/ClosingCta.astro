@@ -1,0 +1,36 @@
+---
+/**
+ * SEÇÃO 6 — Fechamento / CTA Final
+ * Responsável: [definir membro da equipe]
+ * Objetivo: Último convite claro para chamar no WhatsApp ou visitar o Instagram antes do Footer.
+ */
+import Button from '@components/ui/Button.astro';
+import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
+---
+
+<section id="fechamento" class="relative overflow-hidden bg-aquario-neutral py-20 sm:py-28">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(43,84,146,0.35),_transparent_60%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
+      {siteConfig.name}
+    </p>
+    <h2 class="mt-4 font-serif text-4xl font-normal text-aquario-text sm:text-6xl">
+      {siteConfig.closingMessage}
+    </h2>
+    <p class="mt-4 text-aquario-muted sm:text-lg">
+      Fale com nossa equipe agora mesmo ou acompanhe as novidades no Instagram.
+    </p>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <Button href={getWhatsAppUrl()} variant="primary">Chamar no WhatsApp</Button>
+      <Button href={siteConfig.contact.instagramUrl} variant="secondary">
+        Seguir no Instagram
+      </Button>
+    </div>
+  </div>
+</section>

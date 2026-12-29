@@ -1,67 +1,18 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/sections/Hero.astro';
-
-const swatches = [
-  { name: 'Abismo (Fundo)', hex: '#03153d', className: 'bg-aquario-deep border-aquario-border' },
-  { name: 'Surface (Card azul)', hex: '#0b2254', className: 'bg-aquario-surface border-aquario-border' },
-  { name: 'Oceano (Primário)', hex: '#2b5492', className: 'bg-aquario-primary border-transparent' },
-  { name: 'Gelo (Accent / CTA)', hex: '#abc9ff', className: 'bg-aquario-ice border-transparent' },
-  { name: 'Grafite (Neutro)', hex: '#1a1d22', className: 'bg-aquario-neutral border-aquario-border' },
-  { name: 'Grafite elevado', hex: '#23272e', className: 'bg-aquario-neutral-elevated border-aquario-border' },
-  { name: 'Branco frio (Texto)', hex: '#f6f7f9', className: 'bg-aquario-text border-transparent' },
-  { name: 'Texto secundário', hex: '#a6b4cc', className: 'bg-aquario-muted border-transparent' },
-];
+import Channels from '@components/sections/Channels.astro';
+import Gallery from '@components/sections/Gallery.astro';
+import Location from '@components/sections/Location.astro';
+import Story from '@components/sections/Story.astro';
+import ClosingCta from '@components/sections/ClosingCta.astro';
 ---
 
 <BaseLayout>
   <Hero />
-
-  <section id="paleta" class="bg-aquario-neutral py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-normal text-aquario-text sm:text-4xl">
-        Amostra da paleta <em class="italic text-aquario-ice">&amp; tipografia</em>
-      </h2>
-      <p class="mt-2 text-aquario-muted">
-        Seção sobre <code class="text-aquario-ice">#1a1d22</code> para comparar com o Hero em{' '}
-        <code class="text-aquario-ice">#03153d</code>.
-      </p>
-
-      <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {
-          swatches.map((swatch) => (
-            <div class="overflow-hidden rounded-lg border border-aquario-border bg-aquario-neutral-elevated">
-              <div class={`h-20 w-full border-b ${swatch.className}`} />
-              <div class="p-3">
-                <p class="text-sm font-medium text-aquario-text">{swatch.name}</p>
-                <p class="text-xs text-aquario-muted">{swatch.hex}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <div class="rounded-lg border border-aquario-border bg-aquario-surface p-6">
-          <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-            Card azul (#0b2254)
-          </p>
-          <h3 class="mt-2 font-serif text-2xl font-normal text-aquario-text">Título de exemplo</h3>
-          <p class="mt-2 text-sm text-aquario-muted">
-            Contraste de texto principal e secundário sobre a superfície azul da marca.
-          </p>
-        </div>
-
-        <div class="rounded-lg border border-aquario-border bg-aquario-neutral-elevated p-6">
-          <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-            Card grafite (#23272e)
-          </p>
-          <h3 class="mt-2 font-serif text-2xl font-normal text-aquario-text">Título de exemplo</h3>
-          <p class="mt-2 text-sm text-aquario-muted">
-            Contraste de texto principal e secundário sobre a superfície neutra elevada.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Channels />
+  <Gallery />
+  <Location />
+  <Story />
+  <ClosingCta />
 </BaseLayout>
