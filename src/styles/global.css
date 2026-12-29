@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Paleta da marca Aquario */
+  --color-aquario-deep: #03153d;
+  --color-aquario-surface: #0b2254;
+  --color-aquario-primary: #2b5492;
+  --color-aquario-primary-hover: #3766ad;
+  --color-aquario-ice: #abc9ff;
+
+  /* Neutros */
+  --color-aquario-neutral: #1a1d22;
+  --color-aquario-neutral-elevated: #23272e;
+  --color-aquario-text: #f6f7f9;
+  --color-aquario-muted: #a6b4cc;
+  --color-aquario-border: rgba(171, 201, 255, 0.18);
+
+  --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -15,6 +25,12 @@
   }
 
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply bg-aquario-deep font-sans text-aquario-text antialiased;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    letter-spacing: 0.02em;
   }
 }

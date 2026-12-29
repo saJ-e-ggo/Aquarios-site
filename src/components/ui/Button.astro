@@ -1,7 +1,7 @@
 ---
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'outline';
   size?: 'sm' | 'md';
   type?: 'button' | 'submit' | 'reset';
   class?: string;
@@ -16,11 +16,12 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
+  'inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aquario-ice';
 
 const variants = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700',
-  secondary: 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50',
+  primary: 'bg-aquario-ice text-aquario-deep hover:bg-aquario-text',
+  secondary: 'bg-aquario-primary text-aquario-text hover:bg-aquario-primary-hover',
+  outline: 'border border-aquario-border bg-transparent text-aquario-text hover:bg-aquario-surface',
 };
 
 const sizes = {

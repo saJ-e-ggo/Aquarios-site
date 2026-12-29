@@ -3,18 +3,31 @@ import Button from '@components/ui/Button.astro';
 import { siteConfig } from '@data/siteConfig';
 ---
 
-<section id="inicio" class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 sm:py-32">
-  <span class="inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
-    {siteConfig.name}
-  </span>
-  <h1 class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
-    Estrutura pronta para a sua landing page
-  </h1>
-  <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
-    Astro + Tailwind CSS configurados com componentes organizados, SEO base e aliases de importação.
-  </p>
-  <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-    <Button href="#contato">Começar agora</Button>
-    <Button href="#servicos" variant="secondary">Saiba mais</Button>
+<section
+  id="inicio"
+  class="relative overflow-hidden border-b border-aquario-border bg-aquario-deep"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(43,84,146,0.45),_transparent_60%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 sm:py-36">
+    <span class="inline-block rounded-full border border-aquario-border bg-aquario-surface px-4 py-1 text-xs font-medium tracking-widest uppercase text-aquario-ice">
+      {siteConfig.name}
+    </span>
+    <h1 class="mt-6 font-serif text-5xl font-normal text-aquario-text sm:text-7xl">
+      Presença visual feita para <em class="italic text-aquario-ice">impactar</em>
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-aquario-muted">
+      Preview da dupla <strong class="font-medium text-aquario-text">Instrument Serif</strong> nos títulos e{' '}
+      <strong class="font-medium text-aquario-text">Instrument Sans</strong> no corpo e nos botões.
+    </p>
+    <div id="contato" class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <Button href="#paleta" variant="primary">Chamar no WhatsApp</Button>
+      <Button href="#paleta" variant="secondary">Ver no Instagram</Button>
+      <Button href="#paleta" variant="outline">Saiba mais</Button>
+    </div>
   </div>
 </section>

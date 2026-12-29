@@ -3,9 +3,9 @@ import { siteConfig } from '@data/siteConfig';
 import Button from '@components/ui/Button.astro';
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-aquario-border bg-aquario-deep/90 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-    <a href="/" class="text-lg font-bold tracking-tight text-slate-900">
+    <a href="/" class="text-lg font-bold tracking-wider uppercase text-aquario-text">
       {siteConfig.name}
     </a>
 
@@ -14,7 +14,7 @@ import Button from '@components/ui/Button.astro';
         siteConfig.nav.map((item) => (
           <a
             href={item.href}
-            class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            class="text-sm font-medium text-aquario-muted transition-colors hover:text-aquario-ice"
           >
             {item.label}
           </a>
@@ -22,6 +22,6 @@ import Button from '@components/ui/Button.astro';
       }
     </nav>
 
-    <Button href="#contato" size="sm">Fale conosco</Button>
+    <Button href="#contato" size="sm">WhatsApp</Button>
   </div>
 </header>
