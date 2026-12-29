@@ -144,7 +144,27 @@ Todos os tokens ficam centralizados em `src/styles/global.css` dentro de `@theme
 
 ---
 
-## 6. Responsividade (mobile-first)
+## 6. Direção visual, referências e animações
+
+### Referências de estilo
+- **Atmosfera oceânica (estética submersa):** inspirada em layouts editoriais escuros com temática de oceano — feixes suaves de luz descendo do topo (*raios na água*), bolhas/partículas translúcidas subindo lentamente, profundidade em `#03153d` e cards translúcidos com bordas finas e numeração (`01`, `02`, `03`, `04`).
+  - **Regra importante:** usar o oceano como **atmosfera elegante** (luz, água, bolhas e o **cavalo-marinho da própria logo**) e **não** fotos literais de animais marinhos, preservando a identidade de **marca de roupas com 52 anos de história**.
+- **Ritmo editorial e scroll (`https://twyck.github.io/astor-preview/`):**
+  - Animações suaves de entrada ao rolar a página (*scroll-reveal*).
+  - Indicador vertical discreto no Hero (*"Role para descobrir"*) + marca d'água sutil ao fundo.
+  - Texto da história (`Story.astro`) com iluminação progressiva conforme o scroll.
+  - Pílula flutuante discreta de **WhatsApp** aparecendo após o usuário passar do Hero.
+  - Micro-interações refinadas no hover (bordas sutis, deslocamento leve e setas animadas).
+
+### Diretrizes de animação
+- **Tokens base em `src/styles/global.css`:** `--ease-standard`, `--ease-smooth` e `--ease-spring`. Sempre anime propriedades específicas (`colors`, `transform`, `opacity`) — **nunca `transition: all`**.
+- **Hero (`Hero.astro`):** raios de luz subaquáticos sutis no topo (CSS puro), bolhas translúcidas subindo em camadas, silhueta do cavalo-marinho flutuando discretamente ao fundo e entrada escalonada da logo, título e CTAs.
+- **Scroll-reveal global (`data-reveal`):** padronizar um sistema leve com `IntersectionObserver` em `BaseLayout.astro` + CSS em `global.css`, permitindo que qualquer membro do time adicione `data-reveal` nos blocos da sua seção.
+- **Acessibilidade obrigatória:** toda animação deve respeitar `@media (prefers-reduced-motion: reduce)` (já configurado em `src/styles/global.css`).
+
+---
+
+## 7. Responsividade (mobile-first)
 
 - **Não separe mobile e desktop em arquivos/rotas diferentes.**
 - Escreva sempre estilos mobile por padrão e use prefixos `sm:`, `md:`, `lg:` para telas maiores no mesmo componente.
@@ -152,7 +172,7 @@ Todos os tokens ficam centralizados em `src/styles/global.css` dentro de `@theme
 
 ---
 
-## 7. Centralização de dados
+## 8. Centralização de dados
 
 Nunca escreva telefone, WhatsApp, Instagram, endereço, horário ou URLs diretamente nos componentes.
 
@@ -162,7 +182,7 @@ Nunca escreva telefone, WhatsApp, Instagram, endereço, horário ou URLs diretam
 
 ---
 
-## 8. Convenções de Git, commits, branches e arquivos
+## 9. Convenções de Git, commits, branches e arquivos
 
 ### Commits — Conventional Commits (em inglês)
 
@@ -196,7 +216,7 @@ Novos arquivos do projeto devem usar **inglês em `camelCase`**:
 
 ---
 
-## 9. Regras para IAs trabalhando neste projeto
+## 10. Regras para IAs trabalhando neste projeto
 
 1. **Leia antes de agir:** consulte `GUIDE.md` e `TIMELINE.md` para entender o estado atual e decisões já tomadas.
 2. **Respeite o escopo:** se a tarefa for sobre uma seção específica (ex.: `Gallery.astro`), altere apenas aquele arquivo — evite mexer em outras seções ou no `global.css` sem necessidade.
@@ -217,10 +237,13 @@ Novos arquivos do projeto devem usar **inglês em `camelCase`**:
 
 ---
 
-## 10. Pendências conhecidas
+## 11. Pendências conhecidas
 
 - [ ] Preencher dados reais em `src/data/siteConfig.ts` (WhatsApp, Instagram, telefone, e-mail, endereço, horário, `embedUrl` do Google Maps e domínio final).
+- [ ] Implementar sistema global de scroll-reveal (`data-reveal` com `IntersectionObserver`) em `BaseLayout.astro` e `global.css`.
+- [ ] Criar animação de entrada e atmosfera oceânica (raios de luz, bolhas e cavalo-marinho) no `Hero.astro`.
+- [ ] Adicionar pílula flutuante de WhatsApp após o Hero.
 - [ ] Adicionar fotos reais da loja em `src/assets/images/` e implementar a galeria animada em `Gallery.astro`.
-- [ ] Criar animação de entrada no `Hero.astro`.
+- [ ] Implementar iluminação progressiva no scroll para o texto dos 52 anos em `Story.astro`.
 - [ ] Gerar `public/og-image.jpg` (1200×630) e atualizar `public/favicon.svg` com ícone da marca.
 - [ ] Revisar texto oficial em `src/pages/privacidade.astro`.
