@@ -30,11 +30,11 @@ export const siteConfig = {
       'https://www.google.com/maps?q=Av.+Dr.+Sylvio+de+Campos%2C+408%2C+Perus%2C+S%C3%A3o+Paulo&output=embed',
   },
   nav: [
-    { label: 'Início', href: '#inicio' },
-    { label: 'Contato', href: '#contato' },
-    { label: 'A Loja', href: '#galeria' },
-    { label: 'Localização', href: '#localizacao' },
-    { label: 'História', href: '#historia' },
+    { label: 'Início', href: '/#inicio' },
+    { label: 'Contato', href: '/#contato' },
+    { label: 'A Loja', href: '/#galeria' },
+    { label: 'Localização', href: '/#localizacao' },
+    { label: 'História', href: '/#historia' },
   ],
 } as const;
 

@@ -1,11 +1,16 @@
 ---
 import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
-import Button from '@components/ui/Button.astro';
+
+const isHome = Astro.url.pathname === '/';
 ---
 
-<header class="sticky top-0 z-50 border-b border-aquario-border bg-aquario-deep/90 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a href="#inicio" class="flex shrink-0 items-center" aria-label={siteConfig.name}>
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 ease-smooth data-[scrolled=true]:border-aquario-border data-[scrolled=true]:bg-aquario-deep/35 data-[scrolled=true]:backdrop-blur-md"
+>
+  <div class="mx-auto flex h-16 w-full items-center justify-between gap-6 px-5 sm:h-18 sm:px-8 lg:px-14">
+    <a href="/#inicio" class="flex shrink-0 items-center" aria-label={siteConfig.name}>
       <img
         src={siteConfig.logo}
         alt={siteConfig.name}
@@ -15,29 +20,50 @@ import Button from '@components/ui/Button.astro';
       />
     </a>
 
-    <!-- Navegação desktop -->
-    <nav class="hidden items-center gap-6 md:flex" aria-label="Navegação principal">
-      {siteConfig.nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-sm font-medium text-aquario-muted transition-colors hover:text-aquario-ice"
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <div class="flex items-center gap-6 lg:gap-8">
+      <!-- Navegação desktop -->
+      <nav class="hidden items-center gap-6 md:flex lg:gap-8" aria-label="Navegação principal">
+        {siteConfig.nav.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href}
+            data-active={isHome && item.href === '/#inicio' ? 'true' : 'false'}
+            class="group relative py-1 text-sm font-medium whitespace-nowrap text-aquario-muted transition-colors duration-200 hover:text-aquario-text data-[active=true]:text-aquario-text"
+          >
+            {item.label}
+            <span
+              class="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-aquario-ice transition-transform duration-300 ease-smooth group-hover:scale-x-100 group-data-[active=true]:scale-x-100"
+              aria-hidden="true"
+            />
+          </a>
+        ))}
+      </nav>
 
-    <div class="flex items-center gap-3">
-      <div class="hidden sm:block">
-        <Button href={getWhatsAppUrl()} variant="outline" size="sm">
-          WhatsApp
-        </Button>
-      </div>
+      <a
+        href={getWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group hidden shrink-0 items-center gap-2.5 rounded-full border border-aquario-text/30 bg-transparent px-5 py-2.5 text-sm font-medium whitespace-nowrap text-aquario-text transition-colors duration-200 hover:border-aquario-ice hover:bg-aquario-text/5 hover:text-aquario-ice md:inline-flex"
+      >
+        <span>WhatsApp</span>
+        <svg
+          class="h-3.5 w-3.5 transition-transform duration-200 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </a>
 
       <!-- Menu mobile (sem JS externo, mantido no mesmo arquivo) -->
       <details class="relative md:hidden">
         <summary
-          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-aquario-border text-aquario-text transition-colors hover:bg-aquario-surface [&::-webkit-details-marker]:hidden"
+          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-aquario-text/25 text-aquario-text transition-colors hover:bg-aquario-surface/60 [&::-webkit-details-marker]:hidden"
           aria-label="Abrir menu"
         >
           <span class="sr-only">Menu</span>
@@ -52,7 +78,7 @@ import Button from '@components/ui/Button.astro';
           </svg>
         </summary>
         <nav
-          class="absolute right-0 mt-2 w-56 rounded-xl border border-aquario-border bg-aquario-deep p-2 shadow-xl"
+          class="absolute right-0 mt-2 w-56 rounded-xl border border-aquario-border bg-aquario-deep/95 p-2 shadow-xl backdrop-blur-md"
           aria-label="Navegação mobile"
         >
           {siteConfig.nav.map((item) => (
@@ -65,12 +91,72 @@ import Button from '@components/ui/Button.astro';
           ))}
           <a
             href={getWhatsAppUrl()}
-            class="mt-1 block rounded-lg bg-aquario-ice px-3 py-2 text-center text-sm font-semibold text-aquario-deep"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 flex items-center justify-center gap-2 rounded-full border border-aquario-text/30 px-4 py-2 text-sm font-medium text-aquario-text transition-colors hover:border-aquario-ice hover:text-aquario-ice"
           >
-            WhatsApp
+            <span>WhatsApp</span>
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
           </a>
         </nav>
       </details>
     </div>
   </div>
 </header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+
+  const updateScrolled = () => {
+    if (!header) return;
+    header.dataset.scrolled = window.scrollY > 10 ? 'true' : 'false';
+  };
+
+  updateScrolled();
+  window.addEventListener('scroll', updateScrolled, { passive: true });
+
+  const getHash = (href: string | null) => {
+    if (!href) return null;
+    const index = href.indexOf('#');
+    return index >= 0 ? href.slice(index) : null;
+  };
+
+  const sections = navLinks
+    .map((link) => {
+      const hash = getHash(link.getAttribute('data-nav-link'));
+      return hash ? document.querySelector<HTMLElement>(hash) : null;
+    })
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = `#${entry.target.id}`;
+          for (const link of navLinks) {
+            link.dataset.active =
+              getHash(link.getAttribute('data-nav-link')) === id ? 'true' : 'false';
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    for (const section of sections) {
+      observer.observe(section);
+    }
+  }
+</script>
