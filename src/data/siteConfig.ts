@@ -18,8 +18,37 @@ export const siteConfig = {
     whatsappLabel: '(11) 98710-2627',
     instagramHandle: '@lojaaquario',
     instagramUrl: 'https://instagram.com/lojaaquario',
+    tiktokHandle: '@lojaaquario',
+    tiktokUrl: 'https://tiktok.com/@lojaaquario',
     phone: '(11) 3915-2765',
     email: 'contato@lojaaquario.com.br',
+    whatsappGroups: [
+      {
+        index: '01',
+        tag: 'Grupo WhatsApp',
+        name: 'Novidades & Lançamentos',
+        description: 'Receba em primeira mão as novas peças e coleções que chegam na loja.',
+        href: 'https://chat.whatsapp.com/SEU_LINK_GRUPO_1',
+        cta: 'Entrar no grupo',
+      },
+      {
+        index: '02',
+        tag: 'Grupo WhatsApp',
+        name: 'Ofertas Exclusivas',
+        description:
+          'Condições especiais, promoções relâmpago e oportunidades reservadas ao grupo.',
+        href: 'https://chat.whatsapp.com/SEU_LINK_GRUPO_2',
+        cta: 'Entrar no grupo',
+      },
+      {
+        index: '03',
+        tag: 'Grupo WhatsApp',
+        name: 'Vitrine & Atendimento',
+        description: 'Looks da semana, tamanhos disponíveis e contato rápido com nossa equipe.',
+        href: 'https://chat.whatsapp.com/SEU_LINK_GRUPO_3',
+        cta: 'Entrar no grupo',
+      },
+    ],
   },
   location: {
     address: 'Av. Dr. Sylvio de Campos, 408 — Vila Perus, São Paulo - SP, 05204-000',

@@ -9,7 +9,7 @@ import Button from '@components/ui/Button.astro';
 import { siteConfig } from '@data/siteConfig';
 ---
 
-<section id="localizacao" class="border-b border-aquario-border bg-aquario-neutral py-20 sm:py-24">
+<section id="localizacao" class="relative py-20 sm:py-24">
   <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
     <div>
       <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Onde estamos</p>
@@ -35,7 +35,7 @@ import { siteConfig } from '@data/siteConfig';
       </div>
     </div>
 
-    <div class="overflow-hidden rounded-xl border border-aquario-border bg-aquario-neutral-elevated">
+    <div class="overflow-hidden rounded-xl border border-aquario-border bg-aquario-deep/40 backdrop-blur-sm">
       {siteConfig.location.embedUrl ? (
         <iframe
           src={siteConfig.location.embedUrl}
