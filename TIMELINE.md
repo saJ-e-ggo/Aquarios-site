@@ -21,6 +21,7 @@ As regras de preenchimento estão em [GUIDE.md](./GUIDE.md#10-regras-para-ias-tr
 
 | Data | Autor/IA | Arquivo(s) | O que foi feito | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-31 | Claude (IA) | `Location.astro`, `Story.astro`, `ClosingCta.astro`, `siteConfig.ts` | Mapa escuro, ícones, entrada suave, contador, botão de crediário, bolhas e transição para o rodapé. | Build OK / Não validado visualmente |
 | 2026-12-30 |  | `siteConfig.ts` | Mapa ajustado para a localização exata da loja. | Validado |
 | 2026-12-30 | Claude (IA) | `Location.astro`, `Story.astro`, `ClosingCta.astro`, `jellyfish.astro`, `fishSchool.astro` | Animais marinhos movidos para o plano de fundo e títulos no mesmo tamanho da Seção 2. | Build OK / Não validado visualmente |
 | 2026-12-30 | Claude (IA) | `Location.astro`, `Story.astro`, `ClosingCta.astro`, `jellyfish.astro`, `mantaRay.astro`, `fishSchool.astro` | Seções 4 a 6 harmonizadas com o estilo de vidro da Seção 2, com água-viva, arraia e cardume em SVG. | Build OK / Não validado visualmente |

@@ -8,6 +8,16 @@ import Button from '@components/ui/Button.astro';
 import Jellyfish from '@components/ui/jellyfish.astro';
 import FishSchool from '@components/ui/fishSchool.astro';
 import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
+
+// [posição %, tamanho px, duração s, atraso s]
+const bubbles = [
+  [8, 10, 14, 0],
+  [22, 6, 18, -6],
+  [41, 14, 16, -3],
+  [63, 8, 20, -11],
+  [79, 12, 15, -8],
+  [92, 6, 19, -2],
+];
 ---
 
 <section id="fechamento" class="relative overflow-hidden py-24 sm:py-32">
@@ -15,8 +25,20 @@ import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(171,201,255,0.22),transparent_62%)]"
     aria-hidden="true"
   ></div>
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-aquario-deep"
+    aria-hidden="true"
+  ></div>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    {bubbles.map(([left, size, duration, delay]) => (
+      <span
+        class="bubble"
+        style={`left:${left}%;width:${size}px;height:${size}px;animation-duration:${duration}s;animation-delay:${delay}s`}
+      />
+    ))}
+  </div>
 
-  <div class="absolute top-8 left-0 w-36 opacity-25 sm:w-64">
+  <div class="pointer-events-none absolute top-8 left-0 w-36 opacity-25 sm:w-64">
     <FishSchool />
   </div>
   <div class="pointer-events-none absolute bottom-6 left-0 w-28 opacity-15 sm:w-44">
@@ -44,6 +66,27 @@ import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
       <Button href={siteConfig.contact.instagramUrl} variant="secondary">
         Seguir no Instagram
       </Button>
+      <Button href={siteConfig.contact.creditUrl} variant="outline">
+        Consultar Crediário
+      </Button>
     </div>
   </div>
 </section>
+
+<style>
+  .bubble {
+    position: absolute;
+    bottom: -20px;
+    border: 1px solid rgb(171 201 255 / 0.45);
+    border-radius: 50%;
+    background: rgb(171 201 255 / 0.12);
+    animation: rise linear infinite;
+  }
+
+  @keyframes rise {
+    to {
+      transform: translateY(-600px);
+      opacity: 0;
+    }
+  }
+</style>

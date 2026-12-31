@@ -18,6 +18,7 @@ export const siteConfig = {
     whatsappLabel: '(11) 98710-2627',
     instagramHandle: '@lojaaquario',
     instagramUrl: 'https://instagram.com/lojaaquario',
+    creditUrl: 'https://wa.me/message/KXVMPPWNPH7NO1',
     tiktokHandle: '@lojaaquario',
     tiktokUrl: 'https://tiktok.com/@lojaaquario',
     phone: '(11) 3915-2765',
