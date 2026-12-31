@@ -5,6 +5,7 @@
  * Objetivo: Último convite claro para chamar no WhatsApp ou visitar o Instagram antes do Footer.
  */
 import Button from '@components/ui/Button.astro';
+import Jellyfish from '@components/ui/jellyfish.astro';
 import FishSchool from '@components/ui/fishSchool.astro';
 import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
 ---
@@ -17,6 +18,12 @@ import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
 
   <div class="absolute top-8 left-0 w-36 opacity-25 sm:w-64">
     <FishSchool />
+  </div>
+  <div class="pointer-events-none absolute bottom-6 left-0 w-28 opacity-15 sm:w-44">
+    <FishSchool delay="-9s" />
+  </div>
+  <div class="pointer-events-none absolute right-4 bottom-2 w-20 opacity-25 sm:right-16 sm:w-36">
+    <Jellyfish delay="-2s" />
   </div>
 
   <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">

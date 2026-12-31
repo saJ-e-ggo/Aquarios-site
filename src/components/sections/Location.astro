@@ -11,14 +11,19 @@ import { siteConfig } from '@data/siteConfig';
 ---
 
 <section id="localizacao" class="relative py-20 sm:py-24">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-    <div class="relative lg:pl-44">
-      <div class="absolute top-1/2 left-0 hidden w-36 -translate-y-1/2 lg:block">
-        <Jellyfish />
-      </div>
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute top-4 -left-6 w-40 opacity-25 lg:w-64">
+      <Jellyfish />
+    </div>
+    <div class="absolute top-6 right-8 w-16 opacity-20 blur-[1px] lg:w-24">
+      <Jellyfish delay="-3s" />
+    </div>
+  </div>
 
+  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <div class="relative">
       <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Onde estamos</p>
-      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
+      <h2 class="mt-3 font-serif text-4xl font-normal text-aquario-text sm:text-5xl lg:text-6xl">
         Venha nos <em class="italic text-aquario-ice">visitar</em>
       </h2>
 

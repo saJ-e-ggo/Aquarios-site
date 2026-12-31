@@ -7,9 +7,11 @@ const fish = [
   [150, 90, 0.5],
   [206, 20, 0.45],
 ];
+const { delay = '0s' } = Astro.props;
 ---
 
 <svg
+  style={`animation-delay: ${delay}`}
   class="school pointer-events-none text-aquario-ice"
   viewBox="0 0 260 120"
   fill="currentColor"
