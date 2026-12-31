@@ -4,7 +4,6 @@
  * Responsável: [definir membro da equipe]
  * Objetivo: Contar a trajetória e missão da Loja Aquário com os 3 pilares de confiança.
  */
-import MantaRay from '@components/ui/mantaRay.astro';
 import { siteConfig } from '@data/siteConfig';
 
 const pillars = [
@@ -26,15 +25,11 @@ const pillars = [
 ];
 ---
 
-<section id="historia" class="relative overflow-hidden py-20 sm:py-24">
-  <div class="absolute pointer-events-none top-8 -right-16 w-72 opacity-10 lg:w-[36rem]">
-    <MantaRay />
-  </div>
-
-  <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+<section id="historia" class="border-b border-aquario-border bg-aquario-deep py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="max-w-3xl">
-      <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Nossa história</p>
-      <h2 class="mt-3 font-serif text-4xl font-normal text-aquario-text sm:text-5xl lg:text-6xl">
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Nossa história</p>
+      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
         Confiança construída <em class="italic text-aquario-ice">ao longo do tempo</em>
       </h2>
       <p data-story class="mt-6 text-base leading-relaxed text-aquario-muted sm:text-lg">
@@ -44,7 +39,7 @@ const pillars = [
 
     <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
       {pillars.map((pillar, index) => (
-        <div class="rounded-2xl border border-aquario-border bg-aquario-deep/35 backdrop-blur-md p-7 transition duration-300 ease-smooth hover:-translate-y-1 hover:border-aquario-ice/55 hover:bg-aquario-surface/55">
+        <div class="rounded-xl border border-aquario-border bg-aquario-surface/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-aquario-ice/40">
           <p class="mb-4 text-xs tracking-widest text-aquario-muted">
             {String(index + 1).padStart(2, '0')}
           </p>

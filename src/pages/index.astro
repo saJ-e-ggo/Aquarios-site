@@ -10,31 +10,9 @@ import ClosingCta from '@components/sections/ClosingCta.astro';
 
 <BaseLayout>
   <Hero />
-  <div class="ocean-flow relative overflow-x-clip">
-    <!-- Atmosfera oceânica contínua (retorno gradual à claridade na base) -->
-    <div
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-[36rem] bg-[radial-gradient(ellipse_at_bottom,rgba(171,201,255,0.22),rgba(43,84,146,0.18)_45%,transparent_75%)]"
-      aria-hidden="true"
-    ></div>
-
-    <Channels />
-    <Gallery />
-    <Location />
-    <Story />
-    <ClosingCta />
-  </div>
+  <Channels />
+  <Gallery />
+  <Location />
+  <Story />
+  <ClosingCta />
 </BaseLayout>
-
-<style>
-  .ocean-flow {
-    background: linear-gradient(
-      180deg,
-      #04153c 0%,
-      #02102f 18%,
-      #010a1f 42%,
-      #021338 66%,
-      #0b2961 85%,
-      #1a4789 100%
-    );
-  }
-</style>
