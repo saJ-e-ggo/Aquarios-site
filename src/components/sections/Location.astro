@@ -6,34 +6,24 @@
  * Dica: Preencha `siteConfig.location.embedUrl` em src/data/siteConfig.ts com o link de incorporação do Google Maps.
  */
 import Button from '@components/ui/Button.astro';
-import Jellyfish from '@components/ui/jellyfish.astro';
 import { siteConfig } from '@data/siteConfig';
 ---
 
-<section id="localizacao" class="relative py-20 sm:py-24">
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute top-4 -left-6 w-40 opacity-25 lg:w-64">
-      <Jellyfish />
-    </div>
-    <div class="absolute top-6 right-8 w-16 opacity-20 blur-[1px] lg:w-24">
-      <Jellyfish delay="-3s" />
-    </div>
-  </div>
-
-  <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-    <div class="relative">
-      <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Onde estamos</p>
-      <h2 class="mt-3 font-serif text-4xl font-normal text-aquario-text sm:text-5xl lg:text-6xl">
+<section id="localizacao" class="border-b border-aquario-border bg-aquario-neutral py-20 sm:py-24">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <div>
+      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Onde estamos</p>
+      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
         Venha nos <em class="italic text-aquario-ice">visitar</em>
       </h2>
 
-      <div class="mt-8 space-y-5 rounded-2xl border border-aquario-border bg-aquario-deep/35 backdrop-blur-md p-6 text-sm sm:text-base">
+      <div class="mt-8 space-y-5 text-sm sm:text-base">
         <div>
-          <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Endereço</p>
+          <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Endereço</p>
           <p class="mt-1 text-aquario-text">{siteConfig.location.address}</p>
         </div>
         <div>
-          <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Horário</p>
+          <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">Horário</p>
           <p class="mt-1 text-aquario-muted">{siteConfig.location.hours}</p>
         </div>
       </div>
@@ -45,7 +35,7 @@ import { siteConfig } from '@data/siteConfig';
       </div>
     </div>
 
-    <div class="overflow-hidden rounded-xl border border-aquario-border bg-aquario-deep/40 backdrop-blur-sm">
+    <div class="overflow-hidden rounded-xl border border-aquario-border bg-aquario-neutral-elevated">
       {siteConfig.location.embedUrl ? (
         <iframe
           src={siteConfig.location.embedUrl}
