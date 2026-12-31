@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const classes = [
+  'pointer-events-none mix-blend-screen [mask-image:radial-gradient(ellipse_closest-side,black_70%,transparent)]',
+  className,
+];
+---
+
+<video
+  autoplay
+  loop
+  muted
+  playsinline
+  poster="/jellyfish.webp"
+  aria-hidden="true"
+  class:list={[classes, 'motion-reduce:hidden']}
+>
+  <source src="/jellyfish.mp4" type="video/mp4" />
+</video>
+<img src="/jellyfish.webp" alt="" class:list={[classes, 'hidden motion-reduce:block']} />

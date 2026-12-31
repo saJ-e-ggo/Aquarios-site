@@ -6,18 +6,14 @@
  * Dica: Preencha `siteConfig.location.embedUrl` em src/data/siteConfig.ts com o link de incorporação do Google Maps.
  */
 import Button from '@components/ui/Button.astro';
-import Jellyfish from '@components/ui/jellyfish.astro';
+import JellyfishVideo from '@components/ui/jellyfishVideo.astro';
 import { siteConfig } from '@data/siteConfig';
 ---
 
 <section id="localizacao" class="relative py-20 sm:py-24">
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute top-2 -left-8 w-24 opacity-20 sm:w-40 lg:w-64 lg:opacity-25">
-      <Jellyfish />
-    </div>
-    <div class="absolute top-4 right-3 w-10 opacity-20 sm:right-8 sm:w-16 blur-[1px] lg:w-24">
-      <Jellyfish delay="-3s" />
-    </div>
+    <JellyfishVideo class="absolute -top-8 -left-20 w-56 opacity-50 lg:w-[26rem] lg:opacity-70" />
+    <JellyfishVideo class="absolute -top-6 right-0 w-28 -scale-x-100 opacity-45 lg:w-44" />
   </div>
 
   <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
