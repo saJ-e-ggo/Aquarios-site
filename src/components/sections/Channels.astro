@@ -2,90 +2,232 @@
 /**
  * SEÇÃO 2 — Canais / Redirecionamentos
  * Responsável: [definir membro da equipe]
- * Objetivo: Principal conversão do site — acesso rápido a WhatsApp, Instagram, telefone e e-mail.
+ * Objetivo: Principal conversão do site — 3 grupos de WhatsApp + Instagram e TikTok.
  */
-import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
+import { siteConfig } from '@data/siteConfig';
 
-const channels = [
+const groups = siteConfig.contact.whatsappGroups;
+
+const socials = [
   {
-    name: 'WhatsApp',
-    detail: siteConfig.contact.whatsappLabel,
-    description: 'Atendimento rápido direto com nossa equipe.',
-    href: getWhatsAppUrl(),
-    cta: 'Chamar agora',
-    external: true,
-    featured: true,
-  },
-  {
+    id: 'instagram',
     name: 'Instagram',
-    detail: siteConfig.contact.instagramHandle,
-    description: 'Acompanhe novidades, looks e o dia a dia da loja.',
+    handle: siteConfig.contact.instagramHandle,
+    description: 'Looks diários, novidades da vitrine e bastidores da loja.',
     href: siteConfig.contact.instagramUrl,
-    cta: 'Seguir perfil',
-    external: true,
-    featured: false,
+    cta: 'Seguir no Instagram',
   },
   {
-    name: 'Telefone',
-    detail: siteConfig.contact.phone,
-    description: 'Ligue diretamente durante o horário de atendimento.',
-    href: `tel:${siteConfig.contact.phone.replace(/\D/g, '')}`,
-    cta: 'Ligar para a loja',
-    external: false,
-    featured: false,
+    id: 'tiktok',
+    name: 'TikTok',
+    handle: siteConfig.contact.tiktokHandle,
+    description: 'Provadores, tendências e conteúdos rápidos da Loja Aquário.',
+    href: siteConfig.contact.tiktokUrl,
+    cta: 'Seguir no TikTok',
   },
-  {
-    name: 'E-mail',
-    detail: siteConfig.contact.email,
-    description: 'Para dúvidas, parcerias ou contato institucional.',
-    href: `mailto:${siteConfig.contact.email}`,
-    cta: 'Enviar e-mail',
-    external: false,
-    featured: false,
-  },
-];
+] as const;
 ---
 
-<section id="contato" class="border-b border-aquario-border bg-aquario-neutral py-20 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+<section
+  id="contato"
+  class="relative overflow-hidden pt-32 pb-24 sm:pt-44 sm:pb-28 lg:pt-60 xl:pt-68"
+>
+  <!-- Linhas sutis de corrente marinha -->
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full text-aquario-ice/6"
+    viewBox="0 0 1440 720"
+    fill="none"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M-80 180 C 260 110, 520 270, 880 190 C 1140 130, 1320 210, 1520 165"
+      stroke="currentColor"
+      stroke-width="1"
+    />
+    <path
+      d="M-80 340 C 300 420, 620 250, 960 350 C 1200 420, 1360 310, 1520 345"
+      stroke="currentColor"
+      stroke-width="1"
+    />
+    <path
+      d="M-80 540 C 240 480, 580 610, 920 520 C 1180 450, 1340 560, 1520 515"
+      stroke="currentColor"
+      stroke-width="1"
+    />
+  </svg>
+
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
     <div class="max-w-2xl">
-      <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-        Atendimento direto
-      </p>
-      <h2 class="mt-3 font-serif text-3xl font-normal text-aquario-text sm:text-5xl">
-        Escolha como prefere <em class="italic text-aquario-ice">falar conosco</em>
+      <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">Nossos canais</p>
+      <h2 class="mt-3 font-serif text-4xl font-normal text-aquario-text sm:text-5xl lg:text-6xl">
+        Entre nos nossos grupos e <em class="italic text-aquario-ice">acompanhe a loja</em>
       </h2>
-      <p class="mt-4 text-aquario-muted">
-        Atualize os links e números reais em{' '}
-        <code class="text-aquario-ice">src/data/siteConfig.ts</code>.
+      <p class="mt-4 text-base text-aquario-muted sm:text-lg">
+        Escolha um dos nossos grupos no WhatsApp ou siga a Loja Aquário nas redes sociais.
       </p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {channels.map((channel) => (
+    <!-- Linha 1: 3 cápsulas de vidro (Grupos de WhatsApp) -->
+    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {groups.map((group) => (
         <a
-          href={channel.href}
-          target={channel.external ? '_blank' : undefined}
-          rel={channel.external ? 'noopener noreferrer' : undefined}
-          class:list={[
-            'group flex flex-col justify-between rounded-xl border p-6 transition-colors',
-            channel.featured
-              ? 'border-aquario-ice/50 bg-aquario-surface hover:bg-aquario-primary'
-              : 'border-aquario-border bg-aquario-neutral-elevated hover:border-aquario-ice/40 hover:bg-aquario-surface/60',
-          ]}
+          href={group.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-capsule group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-aquario-border bg-aquario-deep/35 p-7 backdrop-blur-md transition-[transform,border-color,background-color] duration-300 ease-smooth hover:-translate-y-1 hover:border-aquario-ice/55 hover:bg-aquario-surface/55"
         >
-          <div>
-            <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">
-              {channel.name}
-            </p>
-            <p class="mt-2 font-serif text-2xl wrap-anywhere text-aquario-text">{channel.detail}</p>
-            <p class="mt-2 text-sm text-aquario-muted">{channel.description}</p>
+          <!-- Reflexo sutil de vidro/bolha no canto superior esquerdo -->
+          <span
+            class="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(171,201,255,0.2),transparent_70%)] opacity-60 transition-opacity duration-300 ease-smooth group-hover:opacity-100"
+            aria-hidden="true"
+          ></span>
+
+          <div class="relative">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 rounded-full border border-aquario-border bg-aquario-deep/50 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-aquario-ice uppercase">
+                <svg
+                  class="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+                {group.tag}
+              </span>
+              <span class="font-serif text-xl text-aquario-ice/60 transition-colors duration-300 group-hover:text-aquario-ice">
+                {group.index}
+              </span>
+            </div>
+
+            <h3 class="mt-6 font-serif text-2xl font-normal text-aquario-text sm:text-3xl">
+              {group.name}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-aquario-muted">{group.description}</p>
           </div>
-          <span class="mt-6 inline-flex items-center text-sm font-semibold text-aquario-ice group-hover:text-aquario-text">
-            {channel.cta} &rarr;
+
+          <div class="relative mt-8 flex items-center justify-between border-t border-aquario-border/70 pt-4 text-sm font-medium text-aquario-ice transition-colors duration-200 group-hover:text-aquario-text">
+            <span>{group.cta}</span>
+            <svg
+              class="h-4 w-4 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Linha 2: 2 cápsulas horizontais (Instagram + TikTok) -->
+    <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {socials.map((social) => (
+        <a
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-capsule group relative flex items-center justify-between gap-5 overflow-hidden rounded-2xl border border-aquario-border bg-aquario-deep/35 p-6 backdrop-blur-md transition-[transform,border-color,background-color] duration-300 ease-smooth hover:-translate-y-1 hover:border-aquario-ice/55 hover:bg-aquario-surface/55"
+        >
+          <span
+            class="pointer-events-none absolute -top-14 -left-14 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(171,201,255,0.16),transparent_70%)] opacity-50 transition-opacity duration-300 ease-smooth group-hover:opacity-100"
+            aria-hidden="true"
+          ></span>
+
+          <div class="relative flex items-start gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-aquario-border bg-aquario-deep/60 text-aquario-ice transition-colors duration-300 group-hover:border-aquario-ice/60 group-hover:text-aquario-text">
+              {social.id === 'instagram' ? (
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              ) : (
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                </svg>
+              )}
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h3 class="font-serif text-2xl font-normal text-aquario-text">{social.name}</h3>
+                <span class="text-xs font-medium tracking-wide text-aquario-ice/85">
+                  {social.handle}
+                </span>
+              </div>
+              <p class="mt-1.5 text-sm text-aquario-muted">{social.description}</p>
+            </div>
+          </div>
+
+          <span
+            class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-aquario-border text-aquario-ice transition-colors duration-300 group-hover:border-aquario-ice/60 group-hover:bg-aquario-ice/10 group-hover:text-aquario-text"
+            aria-label={social.cta}
+          >
+            <svg
+              class="h-4 w-4 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
           </span>
         </a>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .glass-capsule::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(171, 201, 255, 0.1) 48%,
+      transparent 72%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.75s var(--ease-smooth);
+  }
+
+  .glass-capsule:hover::after {
+    transform: translateX(120%);
+  }
+</style>

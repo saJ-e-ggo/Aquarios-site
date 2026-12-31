@@ -1,0 +1,81 @@
+---
+const { delay = '0s' } = Astro.props;
+---
+
+<svg
+  style={`animation-delay: ${delay}`}
+  class="jellyfish pointer-events-none"
+  viewBox="0 0 160 300"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <radialGradient id="jelly-glow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f6f7f9" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#4fb8ff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#2b5492" stop-opacity="0.15" />
+    </radialGradient>
+  </defs>
+  <g class="tentacles" stroke="#7ccbff" stroke-linecap="round" stroke-width="1.2" opacity="0.7">
+    <path d="M28 90 C10 140 50 180 20 270" />
+    <path d="M44 94 C60 150 24 200 46 292" />
+    <path d="M62 96 C48 150 76 190 62 250" />
+    <path d="M98 96 C114 146 82 210 100 296" />
+    <path d="M116 94 C100 150 140 190 118 262" />
+    <path d="M132 90 C152 140 112 196 144 280" />
+    <path d="M70 92 C92 130 60 160 80 205 S74 250 86 270" stroke-width="6" opacity="0.45" />
+    <path d="M90 92 C74 125 104 150 90 190" stroke-width="5" opacity="0.45" />
+  </g>
+  <g class="bell">
+    <path
+      d="M14 90 C14 -12 146 -12 146 90 Q124 80 113 94 Q97 82 80 96 Q63 82 47 94 Q36 80 14 90 Z"
+      fill="url(#jelly-glow)"
+      stroke="#abc9ff"
+      stroke-width="1.5"
+    />
+    <path
+      d="M40 72 C42 28 70 20 80 20 M80 20 C90 20 118 28 120 72 M80 20 V70"
+      stroke="#f6f7f9"
+      stroke-opacity="0.35"
+    />
+  </g>
+</svg>
+
+<style>
+  .jellyfish {
+    filter: drop-shadow(0 0 18px rgb(79 184 255 / 0.6));
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .bell,
+  .tentacles {
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+
+  .bell {
+    animation: pulse 3.5s ease-in-out infinite;
+  }
+
+  .tentacles {
+    animation: sway 3.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      transform: scale(0.91, 1.07);
+    }
+  }
+
+  @keyframes sway {
+    50% {
+      transform: scaleX(0.82);
+    }
+  }
+</style>

@@ -5,17 +5,31 @@
  * Objetivo: Último convite claro para chamar no WhatsApp ou visitar o Instagram antes do Footer.
  */
 import Button from '@components/ui/Button.astro';
+import Jellyfish from '@components/ui/jellyfish.astro';
+import FishSchool from '@components/ui/fishSchool.astro';
 import { siteConfig, getWhatsAppUrl } from '@data/siteConfig';
 ---
 
-<section id="fechamento" class="relative overflow-hidden bg-aquario-neutral py-20 sm:py-28">
+<section id="fechamento" class="relative overflow-hidden py-24 sm:py-32">
   <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(43,84,146,0.35),_transparent_60%)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(171,201,255,0.22),transparent_62%)]"
     aria-hidden="true"
   ></div>
 
+  <div class="absolute top-8 left-0 w-36 opacity-25 sm:w-64">
+    <FishSchool />
+  </div>
+  <div class="pointer-events-none absolute bottom-6 left-0 w-28 opacity-15 sm:w-44">
+    <FishSchool delay="-9s" />
+  </div>
+  <div class="pointer-events-none absolute right-4 bottom-2 w-20 opacity-25 sm:right-16 sm:w-36">
+    <Jellyfish delay="-2s" />
+  </div>
+
   <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-    <p class="text-xs font-medium tracking-widest uppercase text-aquario-ice">{siteConfig.name}</p>
+    <p class="text-xs font-medium tracking-[0.22em] text-aquario-ice uppercase">
+      {siteConfig.name}
+    </p>
     <h2 class="mt-4 font-serif text-4xl font-normal text-aquario-text sm:text-6xl">
       {siteConfig.closingMessage}
     </h2>

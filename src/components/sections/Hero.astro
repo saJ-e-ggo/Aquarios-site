@@ -10,47 +10,40 @@ import { siteConfig } from '@data/siteConfig';
 import heroSeahorse from '@assets/images/heroSeahorse.webp';
 ---
 
-<section
-  id="inicio"
-  class="relative overflow-hidden border-b border-aquario-border bg-aquario-deep"
->
-  <!-- Vídeo de fundo em teste (cavalo-marinho) -->
-  <video
-    autoplay
-    loop
-    muted
-    playsinline
-    poster={heroSeahorse.src}
-    aria-hidden="true"
-    class="hero-media pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_center] sm:object-[62%_center] lg:object-center"
-  >
-    <source src="/hero-seahorse.mp4" type="video/mp4" />
-  </video>
-
-  <!-- Raios de luz subaquáticos sutis -->
+<section id="inicio" class="relative z-10 overflow-x-clip bg-[#04153c]">
+  <!-- Camada de mídia e atmosfera recortada aos limites do Hero -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="hero-ray hero-ray-1"></div>
-    <div class="hero-ray hero-ray-2"></div>
-    <span class="hero-bubble hero-bubble-1"></span>
-    <span class="hero-bubble hero-bubble-2"></span>
-    <span class="hero-bubble hero-bubble-3"></span>
-    <span class="hero-bubble hero-bubble-4"></span>
-    <span class="hero-bubble hero-bubble-5"></span>
-  </div>
+    <!-- Vídeo de fundo em teste (cavalo-marinho) -->
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      poster={heroSeahorse.src}
+      class="hero-media absolute inset-0 h-full w-full object-cover object-[70%_center] sm:object-[62%_center] lg:object-center"
+    >
+      <source src="/hero-seahorse.mp4" type="video/mp4" />
+    </video>
 
-  <!-- Véu sutil para legibilidade do texto à esquerda preservando o cavalo-marinho à direita -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-linear-to-r from-aquario-deep/90 via-aquario-deep/45 to-transparent"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="pointer-events-none absolute inset-0 bg-linear-to-t from-aquario-deep/65 via-transparent to-aquario-deep/25"
-    aria-hidden="true"
-  ></div>
+    <!-- Raios de luz subaquáticos sutis -->
+    <div class="absolute inset-0">
+      <div class="hero-ray hero-ray-1"></div>
+      <div class="hero-ray hero-ray-2"></div>
+      <span class="hero-bubble hero-bubble-1"></span>
+      <span class="hero-bubble hero-bubble-2"></span>
+      <span class="hero-bubble hero-bubble-3"></span>
+      <span class="hero-bubble hero-bubble-4"></span>
+      <span class="hero-bubble hero-bubble-5"></span>
+    </div>
+
+    <!-- Véu sutil para legibilidade do texto à esquerda preservando o cavalo-marinho à direita -->
+    <div class="absolute inset-0 bg-linear-to-r from-[#04153c]/90 via-[#04153c]/45 to-transparent"></div>
+    <div class="absolute inset-0 bg-linear-to-t from-[#04153c] via-[#04153c]/20 to-aquario-deep/25"></div>
+  </div>
 
   <!-- Conteúdo alinhado à esquerda -->
   <div class="relative mx-auto flex min-h-svh w-full items-center px-5 pt-28 pb-24 sm:px-8 lg:px-14">
-    <div class="max-w-xl text-left">
+    <div data-hero-content class="max-w-xl text-left will-change-[transform,opacity]">
       <p
         class="hero-reveal text-xs font-medium tracking-[0.22em] text-aquario-ice/90 uppercase sm:text-sm"
         style="--delay: 120ms"
@@ -92,9 +85,9 @@ import heroSeahorse from '@assets/images/heroSeahorse.webp';
     </div>
   </div>
 
-  <!-- Marca d'água editorial cortada na base (estilo Astor) -->
+  <!-- Marca d'água editorial inteira cruzando a transição Hero → Seção 2 -->
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-[46%] justify-center select-none"
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-[46%] justify-center select-none"
     aria-hidden="true"
   >
     <span
@@ -106,28 +99,92 @@ import heroSeahorse from '@assets/images/heroSeahorse.webp';
   </div>
 
   <!-- Indicador discreto de scroll -->
-  <a
-    href="#contato"
-    aria-label="Role para descobrir"
-    class="hero-reveal group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-aquario-muted/80 uppercase transition-colors duration-200 hover:text-aquario-ice sm:flex"
-    style="--delay: 780ms"
-  >
-    <span>Role para descobrir</span>
-    <span class="hero-scroll-arrow relative flex flex-col items-center" aria-hidden="true">
-      <svg
-        class="h-7 w-4"
-        viewBox="0 0 16 28"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.25"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+  <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 hidden justify-center sm:flex">
+    <div data-hero-scroll class="pointer-events-auto will-change-[transform,opacity]">
+      <a
+        href="#contato"
+        aria-label="Role para descobrir"
+        class="hero-reveal group flex flex-col items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-aquario-muted/80 uppercase transition-colors duration-200 hover:text-aquario-ice"
+        style="--delay: 780ms"
       >
-        <path d="M8 2v23M3 20l5 5 5-5" />
-      </svg>
-    </span>
-  </a>
+        <span>Role para descobrir</span>
+        <span class="hero-scroll-arrow relative flex flex-col items-center" aria-hidden="true">
+          <svg
+            class="h-7 w-4"
+            viewBox="0 0 16 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 2v23M3 20l5 5 5-5" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
 </section>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('inicio');
+  const heroContent = document.querySelector<HTMLElement>('[data-hero-content]');
+  const heroScroll = document.querySelector<HTMLElement>('[data-hero-scroll]');
+
+  if (!reduceMotion && hero && (heroContent || heroScroll)) {
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId: number | null = null;
+
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+    const apply = (y: number) => {
+      const heroHeight = hero.offsetHeight || window.innerHeight;
+      const progress = clamp(y / heroHeight, 0, 1);
+
+      if (heroContent) {
+        const offsetY = -progress * heroHeight * 0.18;
+        const opacity = 1 - progress * 0.68;
+        heroContent.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+        heroContent.style.opacity = opacity.toFixed(3);
+      }
+
+      if (heroScroll) {
+        const fadeProgress = clamp(y / 160, 0, 1);
+        const eased = 1 - Math.pow(1 - fadeProgress, 2);
+        const scrollOpacity = 1 - eased;
+        heroScroll.style.opacity = scrollOpacity.toFixed(3);
+        heroScroll.style.transform = `translate3d(0, ${(eased * 8).toFixed(2)}px, 0)`;
+        heroScroll.style.pointerEvents = scrollOpacity < 0.05 ? 'none' : 'auto';
+      }
+    };
+
+    const tick = () => {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.25) {
+        currentY = targetY;
+        apply(currentY);
+        rafId = null;
+        return;
+      }
+      currentY += diff * 0.12;
+      apply(currentY);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetY = window.scrollY;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    apply(currentY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => apply(currentY), { passive: true });
+  }
+</script>
 
 <style>
   .hero-media {
