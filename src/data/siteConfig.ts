@@ -53,10 +53,8 @@ export const siteConfig = {
   location: {
     address: 'Av. Dr. Sylvio de Campos, 408 — Vila Perus, São Paulo - SP, 05204-000',
     hours: 'Seg a Sáb: 08h às 18h · Domingo: fechado',
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Loja+Aqu%C3%A1rio%2C+Av.+Dr.+Sylvio+de+Campos%2C+408%2C+Perus%2C+S%C3%A3o+Paulo',
-    embedUrl:
-      'https://www.google.com/maps?q=Av.+Dr.+Sylvio+de+Campos%2C+408%2C+Perus%2C+S%C3%A3o+Paulo&output=embed',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-23.406644,-46.7572548',
+    embedUrl: 'https://www.google.com/maps?q=-23.406644,-46.7572548&output=embed',
   },
   nav: [
     { label: 'Início', href: '/#inicio' },
